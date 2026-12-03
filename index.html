@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubCheck — Subscription & Trial Spotter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SubCheck</h1>
+    <p>Spot forgotten free trials and see what your subscriptions really cost per year.</p>
+  </header>
+
+  <main>
+    <section class="summary-grid">
+      <div class="card">
+        <span>Monthly Spend</span>
+        <h2 id="monthly-total">£0.00</h2>
+      </div>
+      <div class="card">
+        <span>Annualised Spend</span>
+        <h2 id="annual-total">£0.00</h2>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add Subscription or Trial</h2>
+      <form id="sub-form">
+        <input type="text" id="service-name" placeholder="Service name (e.g. Netflix)" required>
+        <input type="number" id="service-cost" placeholder="Cost (£)" step="0.01" min="0" required>
+        
+        <select id="billing-cycle" aria-label="Billing Cycle">
+          <option value="monthly">Monthly</option>
+          <option value="annual">Annual</option>
+        </select>
+
+        <label for="renewal-date">Next renewal / trial end:</label>
+        <input type="date" id="renewal-date" required>
+
+        <button type="submit">Add Subscription</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Upcoming Renewals</h2>
+      <ul id="sub-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
